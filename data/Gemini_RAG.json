@@ -1,0 +1,167 @@
+[
+    {
+        "id": 1,
+        "timestamp": "2026-04-02 15:31:01",
+        "question": "What is the parameter 'split' doing, when creating a tensor in heat?",
+        "context_used": "[0/3] DNDarray([0, 1], dtype=ht.int32, device=cpu:0, split=0)\n    [1/3] DNDarray([2, 3], dtype=ht.int32, device=cpu:0, split=0)\n    [2/3] DNDarray([4], dtype=ht.int32, device=cpu:0, split=0)\nThe result of an operation on a Heat tensor will in most cases preserve the split of the respective operands. However, in some cases the split axis might change. For example, a transpose of a Heat ``DNDarray`` will equally transpose the split axis. Furthermore, a reduction operations, e.g. `sum()` that is pe...",
+        "answer": "In Heat, the `split` parameter, when creating a tensor (a `DNDarray`), defines the axis along which the tensor's data is partitioned or distributed.\n\nKey points about the `split` parameter:\n*   **Data Distribution**: It specifies which dimension of the `DNDarray` is used for distributing the data across different processes or devices. For example, `split=0` indicates that the tensor is split along its first dimension.\n*   **Persistence**: In most cases, operations on a Heat tensor will preserve its `split` axis.\n*   **Changes due to Operations**: The `split` axis can change due to certain operations:\n    *   **Transpose**: A transpose operation will also transpose the split axis.\n    *   **Reduction**: If a reduction operation, such as `sum()`, is performed across the split axis, it might remove the data partitions entirely, resulting in `split=None` (no specified split axis).\n*   **`split=None`**: When `split=None`, it signifies that the `DNDarray` does not have a defined axis for partitioning.\n\nSources:\n- All provided context documents ([0/3] to [5/3])",
+        "metrics": {
+            "duration_seconds": 3.466,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 2,
+        "timestamp": "2026-04-02 15:31:03",
+        "question": "What is the difference between dndarray and a numpy array?",
+        "context_used": "\"\"\"\n    Returns the dot product of two ``DNDarrays``.\n    Specifically,\n        1. If both a and b are 1-D arrays, it is inner product of vectors.\n        3. If either a or b is 0-D (scalar), it is equivalent to multiply and using ``multiply(a, b)`` or ``a*b`` is preferred.\n    Parameters\n    ----------\n    a : DNDarray\n        First input DNDarray\n    b : DNDarray\n        Second input DNDarray\n    out : DNDarray, optional\n        Output buffer.\n    See Also\n    --------\n    vecdot\n        Suppo...",
+        "answer": "The provided context describes the `dot` function for `DNDarray` objects, including how it handles 1-D arrays (inner product of vectors) and 0-D (scalar) arrays (equivalent to multiplication). It also mentions `DNDarray` as the type for input parameters `a` and `b`. However, the context does not provide information regarding the general differences between a `DNDarray` and a NumPy array.\n\nSources:\n- Provided context about the `dot` function",
+        "metrics": {
+            "duration_seconds": 1.9,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 3,
+        "timestamp": "2026-04-02 15:31:05",
+        "question": "When do I have to use resplit?",
+        "context_used": "else lshape_map[snd_pr, self.split]\n                if (sp - st) <= lshape_map[rcv_pr, self.split].item() or snd_pr == rcv_pr:\n                    send_amt = 0\n                # send amount is the data still needed by recv if that is available on the snd\n                if send_amt != 0:\n                    self.__redistribute_shuffle(\n                        snd_pr=snd_pr, send_amt=send_amt, rcv_pr=rcv_pr, snd_dtype=snd_dtype\n                lshape_cumsum[snd_pr] -= send_amt\n                lsh...",
+        "answer": "You need to use `resplit` (or a similar redistribution mechanism) when the current distribution of data across processes, represented by `lshape_map[..., self.split]`, does not match the desired target distribution, `target_map[..., self.split]`. This indicates that data needs to be redistributed among the processes to achieve the intended layout.\n\nSources:\n* Provided Context",
+        "metrics": {
+            "duration_seconds": 2.547,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 4,
+        "timestamp": "2026-04-02 15:31:08",
+        "question": "Do I have to use resplit if I used 'split' before?",
+        "context_used": "Examples are provided below. The result of an operation on DNDarays will in most cases preserve the `split` or distribution axis of the respective operands. However, in some cases the split axis might change. For example, a transpose of a Heat array will equally transpose the split axis. Furthermore, a reduction operation, e.g. `sum()`, that is performed across the split axis, might remove data partitions entirely. The respective function behaviors can be found in Heat's documentation.\nYou may a...",
+        "answer": "No, you do not have to use `resplit()` after initially setting the `split` axis on a Heat array.\n\nIn most cases, the result of an operation on Heat arrays will preserve the `split` or distribution axis of the operands. However, the split axis might change in specific scenarios, such as a transpose operation which transposes the split axis, or a reduction operation (e.g., `sum()`) performed across the split axis, which might remove data partitions entirely.\n\nThe `resplit()` function is available to explicitly modify the data partitioning of a Heat array if you choose to repartition the data. It is not a mandatory step but an option for when a specific repartitioning is desired. It should be used sparingly, particularly for small data amounts, due to the significant data copying across the network it entails.\n\nSources:\n- Provided context",
+        "metrics": {
+            "duration_seconds": 3.236,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 5,
+        "timestamp": "2026-04-02 15:31:11",
+        "question": "What does the following code do: mpirun -s all -np <procs> python interactive.py",
+        "context_used": "#              [18, 19, 20],\n#              [21, 22, 23]],\n#             [[24, 25, 26],\n#              [27, 28, 29],\n#              [30, 31, 32],\n#              [33, 34, 35]],\n#             [[36, 37, 38],\n#              [39, 40, 41],\n#              [42, 43, 44],\n#              [45, 46, 47]],\n#             [[48, 49, 50],\n#              [51, 52, 53],\n#              [54, 55, 56],\n#              [57, 58, 59]]], dtype=ht.int32, device=cpu:0, split=None)\n\"\"\"\nNotice the additional metadata printed with...",
+        "answer": "The command `mpirun -s all -np <procs> python interactive.py` is used to execute the `interactive.py` Python script in a distributed computing environment.\n\nHere's a breakdown:\n*   `mpirun`: This is the command used to launch an MPI (Message Passing Interface) program. MPI is a standard for distributed memory parallelism, allowing multiple processes to communicate and work together on a common task.\n*   `-s all`: The specific function of `-s all` is not detailed in the provided context.\n*   `-np <procs>`: This argument specifies the number of MPI processes (`<procs>`) that will be launched to execute the script.\n*   `python interactive.py`: This indicates that the `interactive.py` script will be run using the Python interpreter across the specified number of MPI processes.\n\nIn the context of HeAT's DNDarrays, using `mpirun` allows for the creation and manipulation of distributed DNDarrays, where parts of the array can be distributed across different MPI processes, in contrast to a non-distributed DNDarray where each MPI process would have a full copy of the data.\n\nSources:\n- Context provided",
+        "metrics": {
+            "duration_seconds": 3.099,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 6,
+        "timestamp": "2026-04-02 15:31:13",
+        "question": "What happens, if I use split = 8?",
+        "context_used": "2-dimensional: :math:`N \\\\times M`\n          A location where the result is stored\n    split : int, optional\n            Split dimension of the resulting DNDarray. Can be 0, 1, or None.\n            This is only relevant if the calculations are memory-distributed.\n            Default is ``split=0`` (see Notes).\n    Notes\n    -----\n    Parallel implementation of outer product, assumes arrays are dense.\n    In the classical (dense) case, one of the two arrays needs to be communicated around the pro...",
+        "answer": "The `split` dimension for the resulting DNDarray can only be `0`, `1`, or `None`. A value of `8` is not a valid option for the `split` parameter.\n\nSources:\n- Provided context (multiple identical entries)",
+        "metrics": {
+            "duration_seconds": 1.91,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 7,
+        "timestamp": "2026-04-02 15:31:16",
+        "question": "What exactly is HeAT and how am I able to use it?",
+        "context_used": "On a technical level, Heat follows the so-called [Bulk Synchronous Parallel (BSP)](https://en.wikipedia.org/wiki/Bulk_synchronous_parallel) processing model. For the network communication, Heat utilizes the [Message Passing Interface (MPI)](https://computing.llnl.gov/tutorials/mpi/), a *de facto* standard on modern high-performance computing systems. It is also possible to use MPI on your laptop or desktop computer. Respective software packages are available for all major operating systems. In o...",
+        "answer": "HeAT is a library designed for parallel processing, following the Bulk Synchronous Parallel (BSP) processing model. For network communication, it utilizes the Message Passing Interface (MPI), which is a standard for high-performance computing systems but can also be used on personal computers. HeAT allows you to work with distributed arrays, such as `DNDarray`s, across multiple processors.\n\nTo use HeAT, you need to run your Python scripts using `mpirun`. Instead of the standard `python ./my_script.py`, you would execute:\n\n```bash\nmpirun -n <number_of_processors> python ./my_script.py\n```\n\nHere, `<number_of_processors>` specifies how many processors HeAT should use. If you are working on an HPC cluster, you would typically use a job scheduler like SBATCH for this purpose. MPI software packages are available for all major operating systems, enabling HeAT to be used on laptops and desktop computers as well.\n\nSources:\n- Provided context",
+        "metrics": {
+            "duration_seconds": 2.649,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 8,
+        "timestamp": "2026-04-02 15:31:20",
+        "question": "Is there something I have to look out for as a Mac user, when using HeAT?",
+        "context_used": "================================================\n# Jupyter notebook converted to Python script.\n\"\"\"\n# Loading and Preprocessing\n### Refresher\nUsing PyTorch as compute engine and mpi4py for communication, Heat implements a number of array operations and algorithms that are optimized for memory-distributed data volumes. This allows you to tackle datasets that are too large for single-node (or worse, single-GPU) processing. \nAs opposed to task-parallel frameworks, Heat takes a data-parallel approac...",
+        "answer": "The provided context does not contain any specific information or warnings regarding considerations for Mac users when using HeAT. The text focuses on HeAT's general architecture, its data-parallel approach, and its ability to handle large datasets across distributed memory, irrespective of the operating system. It emphasizes the need for sufficient overall RAM to run global tasks but does not specify any Mac-specific requirements or limitations.\n\nSources:\n- Jupyter notebook converted to Python script.\n- Jupyter notebook converted to Python script.\n- Jupyter notebook converted to Python script.\n- Jupyter notebook converted to Python script.\n- Jupyter notebook converted to Python script.\n- Jupyter notebook converted to Python script.",
+        "metrics": {
+            "duration_seconds": 3.622,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 9,
+        "timestamp": "2026-04-02 15:31:21",
+        "question": "When using HeAT, is it better to use my NVIDIA GeForce 7900 GTX, or my Radeon RX 5700 XT?",
+        "context_used": "FILE: doc/source/tutorials/tutorial_parallel_computation.rst\n================================================\nParallel Computation\n====================\nOne of Heat's strength lies in its ability to heavily parallelize computations. By default, Heat utilizes all available cores in your processor via OpenMP multi-threading. However, it is also possible to further speed-up processing with GPU acceleration or by scale-out in a cluster system using MPI. In the following tutorial you will learn how to...",
+        "answer": "For GPU acceleration with HeAT, it is recommended to use an NVIDIA GPU. The provided context specifies that an NVIDIA GPU is required for the GPU acceleration features and mentions the use of the CUDA compute backend, which is NVIDIA's platform. Therefore, your NVIDIA GeForce 7900 GTX would be the compatible choice over the Radeon RX 5700 XT.\n\nSources:\ndoc/source/tutorials/tutorial_parallel_computation.rst",
+        "metrics": {
+            "duration_seconds": 1.666,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 10,
+        "timestamp": "2026-04-02 15:31:25",
+        "question": "I want to submit a future request. I want them to support AMD GPUs, not just NVIDIA. Write me such a request and tell me where to submit it. Do you think my request will get realised soon?",
+        "context_used": "For distributed computations, your system or laptop needs to have Message Passing Interface (MPI) installed. For GPU computations, your system needs to have one or more suitable GPUs and (MPI-aware) CUDA/ROCm ecosystem.\n**NOTE:** The GPU examples below will only properly execute on a computer with a GPU. Make sure to either start the notebook on an appropriate machine or copy and paste the examples into a script and execute it on a suitable device.\n\"\"\"\n\"\"\"\n### GPUs\nHeat's array creation function...",
+        "answer": "Based on the provided context, AMD GPUs are already supported by the HeAT library through the ROCm ecosystem. The context states: \"For GPU computations, your system needs to have one or more suitable GPUs and (MPI-aware) CUDA/ROCm ecosystem.\" ROCm is AMD's open software platform for GPU computing.\n\nTherefore, submitting a request for AMD GPU support is not necessary, as it appears to be a currently available feature.\n\nThe provided context does not contain information on where to submit feature requests or contact details for the HeAT library's development team.\n\nSources:\n*   Provided Context (multiple identical entries)",
+        "metrics": {
+            "duration_seconds": 4.055,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 11,
+        "timestamp": "2026-04-02 15:31:28",
+        "question": "Give me a quick example for some code. I want a DND Array filled with just zeros. Make 4 rows and 5 columns. I want the Array to get splitted so there are two rows each.",
+        "context_used": "def stack(\n    arrays: Sequence[DNDarray, ...], axis: int = 0, out: Optional[DNDarray] = None\n) -> DNDarray:\n    \"\"\"\n    Join a sequence of `DNDarray`s along a new axis.\n    The `axis` parameter specifies the index of the new axis in the dimensions of the result.\n    For example, if `axis=0`, the arrays will be stacked along the first dimension; if `axis=-1`,\n    they will be stacked along the last dimension. See Notes below for split semantics.\n    Parameters\n    ----------\n    arrays : Sequenc...",
+        "answer": "The provided context describes the `stack` function, its parameters, and potential errors, but it does not contain information on how to create a `DNDarray` filled with zeros or how to specify its shape and split configuration. Therefore, I cannot provide a code example for this specific request based solely on the given context.\n\nSources:\n- stack function definition (multiple occurrences)",
+        "metrics": {
+            "duration_seconds": 2.259,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 12,
+        "timestamp": "2026-04-02 15:31:30",
+        "question": "Does HeAT support automatic differentiation like PyTorch, or is it strictly for linear algebra?",
+        "context_used": "#             [[5184, 5341, 5500],\n#              [5661, 5824, 5989],\n#              [6156, 6325, 6496],\n#              [6669, 6844, 7021]]], dtype=ht.int32, device=cpu:0, split=0)\n\"\"\"\nAs we saw earlier, because the underlying data objects are PyTorch tensors, we can easily create DNDarrays on GPUs or move DNDarrays to GPUs. This allows us to perform distributed array operations on multi-GPU systems.\nSo far we have demonstrated small, easy-to-parallelize arithmetical operations. Let's move to li...",
+        "answer": "Based on the provided context, HeAT's `linalg` module supports a wide range of linear algebra operations, including matrix multiplication, which are parallelized across MPI processes and can be performed on multi-GPU systems using distributed DNDarrays. The context does not mention support for automatic differentiation.\n\nSources:\n- Context provided (all identical snippets)",
+        "metrics": {
+            "duration_seconds": 2.252,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 13,
+        "timestamp": "2026-04-02 15:31:36",
+        "question": "Compare the scalability of a sum operation on a 10GB array using standard NumPy versus HeAT on a cluster with 5 nodes.",
+        "context_used": "#             [4., 4., 4., 4.]], dtype=ht.float32, device=cpu:0, split=None)\n\"\"\"\nWe'll put our multi-GPU setup to the test in the next section.\n\"\"\"\n\"\"\"\n### Distributed Computing\nHeat is also able to make use of distributed processing capabilities such as those in high-performance cluster systems. For this, Heat exploits the fact that the operations performed on a multi-dimensional array are usually identical for all data items. Hence, a data-parallel processing strategy can be chosen, where the ...",
+        "answer": "When comparing the scalability of a sum operation on a 10GB array using standard NumPy versus HeAT on a cluster with 5 nodes, the following observations can be made based on the provided context:\n\n**Standard NumPy:**\nThe provided context does not offer specific details about NumPy's distributed computing capabilities. However, standard NumPy is designed for single-node, in-memory operations. For a 10GB array, its scalability would be limited by the memory and processing power of a single node. It would not inherently distribute the workload across 5 nodes, meaning the entire 10GB array would need to reside in the memory of a single machine, and the sum operation would be executed sequentially on that machine. This could lead to out-of-memory errors or significantly longer processing times compared to a distributed approach.\n\n**HeAT on a Cluster with 5 Nodes:**\nHeAT is explicitly designed to leverage distributed processing capabilities, such as those found in high-performance cluster systems. For a 10GB array on a 5-node cluster, HeAT would:\n1.  **Data Parallelism:** Employ a data-parallel processing strategy.\n2.  **Data Distribution:** Divide the total number of data items (the 10GB array) equally among the 5 processing nodes. Each node would process approximately 2GB of data.\n3.  **Local Computation:** Perform the sum operation individually on the local data chunks residing on each node.\n4.  **Communication:** If necessary, communicate partial results behind the scenes to aggregate the final sum.\n5.  **Virtual Overlay:** A HeAT array acts as a virtual overlay, coordinating these computations across the distributed chunks.\n6.  **Splitting:** The data chunks are split along a singular dimension, which can be specified using the `split` parameter in relevant functions.\n\n**Conclusion:**\nHeAT would offer significantly superior scalability compared to standard NumPy for a sum operation on a 10GB array across 5 nodes. HeAT's inherent distributed computing architecture allows it to efficiently distribute the data and computation, making it capable of processing datasets larger than a single node's memory and utilizing the combined processing power of the cluster. NumPy, without explicit distributed extensions, would be limited to single-node resources, making it less scalable for this scenario.\n\nSources:\n*   Context: \"### Distributed Computing Heat is also able to make use of distributed processing capabilities such as those in high-performance cluster systems. For this, Heat exploits the fact that the operations performed on a multi-dimensional array are usually identical for all data items. Hence, a data-parallel processing strategy can be chosen, where the total number of data items is equally divided among all processing nodes. An operation is then performed individually on the local data chunks and, if necessary, communicates partial results behind the scenes. A Heat array assumes the role of a virtual overlay of the local chunks and realizes and coordinates the computations...\"\n*   Context: \"The chunks are always split along a singular dimension (i.e. 1-D domain decomposition) of the array. You can specify this in Heat by using the `split` parameter. This parameter is present in all relevant functions, such as array creation (`zeros(), ones(), ...`) or I/O (`load()`) functions.\"",
+        "metrics": {
+            "duration_seconds": 6.455,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 14,
+        "timestamp": "2026-04-02 15:31:44",
+        "question": "I'm used to NumPy. Can I just replace 'import numpy as np' with 'import heat as ht' and everything works the same?",
+        "context_used": "heat_func: function\n            The function that is to be tested\n        numpy_func: function\n            The numpy implementation of an equivalent function to test against\n        heat_args: dictionary, optional\n            The keyword arguments that will be passed to the heat function. Array and split function don't need to be\n            specified. Default is {}.\n        numpy_args: dictionary, optional\n            The keyword arguments that will be passed to the numpy function. Array doesn'...",
+        "answer": "The HeAT library provides functions that are designed to be equivalent to their NumPy counterparts. The `assert_func_equal_for_tensor` utility is specifically used to verify that a `heat_func` performs equally to its `numpy_func` implementation.\n\nHowever, while the functionality aims to be equivalent, the context indicates that there can be differences in how keyword arguments are handled. For example, separate `heat_args` and `numpy_args` dictionaries are used for passing arguments, and in the `ht.unique` example, `heat_args` includes a `sorted` parameter not explicitly shown for `numpy_args`. This suggests that a direct replacement of `import numpy as np` with `import heat as ht` might not seamlessly work for all existing NumPy code without minor adjustments, particularly concerning function signatures or available keyword arguments.\n\nSources:\n- `heat_func: function`\n- `numpy_func: function`\n- `heat_args: dictionary, optional`\n- `numpy_args: dictionary, optional`\n- `Raises AssertionError if the functions to not perform equally.`\n- `Examples` section, specifically the usage of `heat_arg=heat_args, numpy_args=numpy_args` for `ht.unique` and `np.unique`.",
+        "metrics": {
+            "duration_seconds": 7.521,
+            "peak_vram_gb": 0.0
+        }
+    },
+    {
+        "id": 15,
+        "timestamp": "2026-04-02 15:31:52",
+        "question": "I have two arrays and I want to add them, but I get an error saying something about 'split axes' not matching. What am I doing wrong?",
+        "context_used": "# concatenate multiple arrays\n    elif len(arrays) > 2:\n        res = concatenate((arrays[0], arrays[1]), axis=axis)\n        for a in range(2, len(arrays)):\n            res = concatenate((res, arrays[a]), axis=axis)\n        return res\n    # unpack the arrays\n    arr0, arr1 = arrays\n    if not isinstance(axis, int):\n        raise TypeError(f\"axis must be an integer, currently: {type(axis)}\")\n    axis = stride_tricks.sanitize_axis(arr0.gshape, axis)\n    if arr0.ndim != arr1.ndim:\n        raise Val...",
+        "answer": "When concatenating DNDarrays in HeAT, several conditions must be met for a successful operation. While the specific error message \"split axes not matching\" is not explicitly defined or triggered within the provided context, the following rules and potential error sources are applicable:\n\n1.  **Axis Type**: The `axis` parameter must be an integer. If it is not, a `TypeError` will be raised.\n2.  **Number of Dimensions**: The DNDarrays you are concatenating must have the same number of dimensions (`ndim`). If they do not, a `ValueError` will be raised.\n3.  **Shape Compatibility**: The shapes of the arrays must be identical in every axis *except* the selected `axis` for concatenation. If shapes mismatch in other axes, a `ValueError` will be raised.\n4.  **Communicator Mismatch**: The communicators (`comm`) of the passed arrays must be the same. If they differ, a `RuntimeError` will be raised.\n5.  **Data Type Promotion**: HeAT promotes the data types of the arrays to a common type. If one or both arrays are utilizing MPS (Metal Performance Shaders) and the promoted data type is `float64`, it will be automatically downgraded to `float32` as MPS does not support `float64`. If the initial data types differ from the determined output data type, the arrays will be cast accordingly.\n\nThe provided context also indicates that `arr0.split` and `arr1.split` attributes are accessed, suggesting they are relevant to the internal concatenation logic after these initial validation checks. If the \"split axes not matching\" error occurs, it suggests an issue related to how the arrays are distributed or split across processes, which is typically derived from these `split` attributes, though the specific validation rule for this error is not present in the given information.\n\nSources:\n- concatenate multiple arrays (provided context)",
+        "metrics": {
+            "duration_seconds": 8.285,
+            "peak_vram_gb": 0.0
+        }
+    }
+]

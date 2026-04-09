@@ -1,0 +1,317 @@
+[
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 1,
+                "reasoning": "This answer contains major hallucinations and technical inaccuracies. It mentions non-existent split values like 'features', 'indices', 'columns', and boolean flags that are not part of HeAT's API. The response is verbose, confusing, and does not align with the reference context which clearly shows split as an integer axis parameter (split=0, split=1) or None."
+            },
+            "Model_B": {
+                "score": 3,
+                "reasoning": "This answer provides a generally correct understanding that split determines how tensors are divided among computation nodes and gives a relevant example from the context. However, it contains some technical inaccuracies - the example shows a 1D array being split, not a (3,4) matrix as claimed, and the explanation of how sum() works is not entirely accurate based on the context."
+            },
+            "Model_C": {
+                "score": 5,
+                "reasoning": "This answer provides excellent technical accuracy, explaining that split specifies the dimension for data distribution across MPI ranks. It correctly identifies split as an integer (dimension index) or None, explains the mechanism of data partitioning, and discusses performance implications. The explanation is comprehensive, technically sound, and fully grounded in the context provided."
+            },
+            "Model_D": {
+                "score": 5,
+                "reasoning": "This answer is technically accurate and well-grounded in the reference context. It correctly explains that split defines the axis for data partitioning, mentions key behaviors like persistence across operations, changes due to transpose and reduction operations, and the meaning of split=None. All points are directly supported by the provided context examples."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 1,
+                "reasoning": "This answer contains major hallucinations. The model invents concepts like 'dynamic memory allocation' and 'low-memory usage' for dndarray that are not mentioned in the reference context. The context only shows DNDarray as a parameter type in function signatures but provides no information about differences from numpy arrays. The answer fabricates technical details not grounded in the provided context."
+            },
+            "Model_B": {
+                "score": 2,
+                "reasoning": "This answer attempts to infer differences from the limited context, mentioning 'split axis' and 'device' attributes that appear in the documentation. However, it makes assumptions about data distribution and parallel processing that aren't explicitly stated in the reference context. While some inferences are reasonable, the answer goes beyond what can be definitively concluded from the provided material."
+            },
+            "Model_C": {
+                "score": 1,
+                "reasoning": "This is a comprehensive and technically accurate answer about distributed arrays vs numpy arrays, but it's a major hallucination. The reference context contains no information about distributed computing, MPI, clusters, or horizontal scaling. The model has drawn from external knowledge rather than staying faithful to the provided context, which only shows DNDarray as function parameters."
+            },
+            "Model_D": {
+                "score": 5,
+                "reasoning": "This answer correctly identifies that the provided context does not contain sufficient information to answer the question about differences between DNDarray and numpy arrays. It accurately states what the context does contain (dot function documentation) and honestly admits the limitations. This demonstrates perfect faithfulness to the reference material."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 1,
+                "reasoning": "Major hallucination. The answer incorrectly discusses pandas DataFrames and a non-existent 'heath' library instead of HeAT. The code example uses pandas groupby operations which are completely unrelated to HeAT's resplit functionality. This shows no understanding of the HeAT library context."
+            },
+            "Model_B": {
+                "score": 3,
+                "reasoning": "Partially correct but contains inaccuracies. Correctly identifies resplit as changing distribution/split axis of DNDarray, but provides an incorrect example showing shape change from (4,5) to (4,3) which doesn't happen with resplit. The basic concept is right but technical details are wrong."
+            },
+            "Model_C": {
+                "score": 5,
+                "reasoning": "Excellent comprehensive answer that accurately explains when to use resplit in HeAT. Correctly identifies it as changing distribution strategy of DNDarrays, provides relevant scenarios (matrix operations, reductions, memory distribution), mentions it's a collective operation with communication overhead, and stays faithful to HeAT concepts throughout."
+            },
+            "Model_D": {
+                "score": 3,
+                "reasoning": "Technically accurate but too brief and generic. Correctly identifies the core concept that resplit is needed when current distribution doesn't match target distribution, referencing the context appropriately. However, lacks practical examples and comprehensive explanation that would be helpful for understanding when to use resplit."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 1,
+                "reasoning": "This answer completely misunderstands the context. It discusses string splitting operations in pandas rather than HeAT's distributed array splitting. The code example uses pandas DataFrame string operations, which is entirely unrelated to HeAT's DNDarray split/resplit functionality. This is a major hallucination."
+            },
+            "Model_B": {
+                "score": 2,
+                "reasoning": "This answer shows some understanding of HeAT but contains significant technical errors. It incorrectly describes 'split' as a function that splits arrays, when the context is about the split parameter/axis. The code example is problematic - 'ht.split()' is not a valid HeAT function for splitting arrays, and 'redistribute_' function is not mentioned in the reference context. Contains hallucinated functions."
+            },
+            "Model_C": {
+                "score": 3,
+                "reasoning": "This answer demonstrates good understanding of HeAT concepts and correctly explains the relationship between split and resplit. However, it makes assumptions about 'heat.split()' as a function that changes metadata, which is not explicitly supported by the reference context. The explanation is mostly accurate but goes beyond what's provided in the context with some speculative details."
+            },
+            "Model_D": {
+                "score": 5,
+                "reasoning": "This answer is perfectly grounded in the reference context. It correctly states that resplit is not mandatory after setting a split axis, accurately describes when split axes might change (transpose, reduction operations), and properly explains that resplit should be used sparingly due to network overhead. All information directly matches the provided context without hallucination."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 2,
+                "reasoning": "The answer provides a general explanation of mpirun but contains inaccuracies. The '-s all' flag is incorrectly explained as 'start each process simultaneously and wait for them to finish' when it's actually related to stripping symbols. The answer also includes excessive speculation about use cases not grounded in the provided context, showing some hallucination."
+            },
+            "Model_B": {
+                "score": 3,
+                "reasoning": "Provides a correct basic breakdown of the mpirun command components. However, the explanation of '-s all' as 'start all ranks simultaneously' is incorrect - this flag is actually related to symbol stripping. The answer is concise and mostly accurate but misses the specific technical detail about the flag."
+            },
+            "Model_C": {
+                "score": 5,
+                "reasoning": "Excellent comprehensive answer that correctly explains all components of the command. Accurately identifies '-s all' as a symbol stripping flag for performance optimization, correctly explains the MPI context, and provides detailed HeAT-specific context about how this relates to DNDarray distribution. The answer is technically accurate and well-grounded in the provided context."
+            },
+            "Model_D": {
+                "score": 4,
+                "reasoning": "Provides a solid basic explanation of the mpirun command and correctly identifies its purpose for distributed computing. Honestly acknowledges uncertainty about the '-s all' flag rather than providing incorrect information. Makes appropriate connections to HeAT's DNDarray context. The answer is accurate but less comprehensive than Model C."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 1,
+                "reasoning": "Model A completely hallucinates information about HeAT's split parameter. It incorrectly describes split=8 as dividing data into 8 chunks for parallel processing, which contradicts the reference context that clearly states split can only be 0, 1, or None. This is a major technical inaccuracy with no grounding in the provided context."
+            },
+            "Model_B": {
+                "score": 5,
+                "reasoning": "Model B correctly identifies that the split parameter can only be 0, 1, or None according to the documentation. It accurately states that using split=8 would likely raise an error or produce unexpected behavior since it doesn't fit the expected format. The answer is technically accurate and faithful to the reference context."
+            },
+            "Model_C": {
+                "score": 1,
+                "reasoning": "Model C provides an elaborate but completely incorrect explanation, claiming split=8 would distribute data along the 8th axis and require a 9-dimensional array. This directly contradicts the reference context which explicitly states split can only be 0, 1, or None. The detailed explanation makes this a significant hallucination with fabricated technical details."
+            },
+            "Model_D": {
+                "score": 5,
+                "reasoning": "Model D provides a concise and accurate answer that directly addresses the question. It correctly states that split can only be 0, 1, or None, making 8 an invalid option. The answer is technically accurate and faithful to the reference context without any hallucinations."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 1,
+                "reasoning": "This answer contains major hallucinations. It incorrectly describes HeAT as 'Helmholtz Analytics Toolkit' designed by scientists at the Helmholtz Association for general data analysis across physics, chemistry, biology. The reference context shows HeAT is specifically about distributed computing with MPI and BSP model. The answer provides generic advice about learning Python and joining communities that is not grounded in the provided context."
+            },
+            "Model_B": {
+                "score": 2,
+                "reasoning": "This answer contains some accurate elements like mentioning distributed computing and MPI, but also includes significant hallucinations. It incorrectly suggests installing with 'pip install heat' and provides generic NumPy-like examples that aren't supported by the reference context. The context doesn't mention GPU acceleration or these specific installation methods. The code examples are not grounded in the provided context."
+            },
+            "Model_C": {
+                "score": 1,
+                "reasoning": "This answer contains extensive hallucinations, incorrectly defining HeAT as 'Helmholtz Analytics Toolkit' and providing detailed information about installation methods, DNDarrays, and usage patterns that are not present in the reference context. While some concepts like distributed computing are correct, the vast majority of specific details are fabricated and not supported by the provided context."
+            },
+            "Model_D": {
+                "score": 5,
+                "reasoning": "This answer is perfectly grounded in the reference context. It accurately describes HeAT as following the BSP processing model, using MPI for communication, and correctly explains how to run HeAT scripts with mpirun. It mentions the availability on personal computers and HPC clusters with SBATCH, all of which are directly stated in the reference context. No hallucinations or unsupported claims are present."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 1,
+                "reasoning": "This answer contains significant hallucinations not found in the reference context. It mentions pyvista library, Xcode compatibility issues, and Homebrew configuration problems that are not mentioned anywhere in the provided context. The answer fabricates specific Mac-related issues that don't exist in the ground truth material."
+            },
+            "Model_B": {
+                "score": 2,
+                "reasoning": "While this answer provides some relevant general MPI advice, it goes beyond the reference context by discussing specific MPI implementations, environment variables, and compiler details not mentioned in the provided material. The answer acknowledges the lack of Mac-specific information in the context but then provides external knowledge not grounded in the reference."
+            },
+            "Model_C": {
+                "score": 1,
+                "reasoning": "This is a comprehensive answer but contains extensive hallucinations. It discusses MPI installation via Homebrew, GPU acceleration limitations, CUDA/ROCm support, Apple Silicon specifics, and Xcode Command Line Tools - none of which are mentioned in the reference context. While technically accurate, it's not faithful to the provided ground truth."
+            },
+            "Model_D": {
+                "score": 5,
+                "reasoning": "This answer correctly identifies that the provided context does not contain any Mac-specific information or warnings. It stays faithful to the reference material by acknowledging what is and isn't covered, without adding external knowledge or hallucinating details not present in the context."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 1,
+                "reasoning": "Major hallucination. The answer ignores the clear NVIDIA requirement in the context and provides generic advice about choosing between GPUs based on computational needs. It fails to acknowledge that HeAT specifically requires NVIDIA GPUs with CUDA support, making the choice clear-cut according to the reference context."
+            },
+            "Model_B": {
+                "score": 3,
+                "reasoning": "Correctly identifies that HeAT requires NVIDIA GPUs and CUDA support, which aligns with the reference context. However, it fails to consider that the GeForce 7900 GTX is an extremely old GPU (2006) that predates CUDA support, making it actually incompatible despite being NVIDIA. The answer is technically accurate about the NVIDIA requirement but misses this crucial detail."
+            },
+            "Model_C": {
+                "score": 1,
+                "reasoning": "Major hallucination. The answer directly contradicts the reference context by recommending the AMD GPU and claiming HeAT supports ROCm through JAX. The context clearly states HeAT requires NVIDIA GPUs and uses CUDA. The answer introduces external knowledge about JAX and ROCm that is not supported by the provided context."
+            },
+            "Model_D": {
+                "score": 3,
+                "reasoning": "Correctly identifies the NVIDIA requirement from the reference context and stays faithful to the provided information. However, like Model_B, it doesn't recognize that the GeForce 7900 GTX is too old to support CUDA, making it practically unusable despite being NVIDIA. The answer is grounded in context but incomplete in practical assessment."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 2,
+                "reasoning": "The answer provides a generic template for submitting feature requests but fails to recognize that the context already mentions ROCm support for AMD GPUs. It hallucinates specific GitHub URLs and submission processes not found in the reference context. The answer is well-structured but not grounded in the provided information."
+            },
+            "Model_B": {
+                "score": 2,
+                "reasoning": "Similar to Model A, this answer provides a generic feature request template without recognizing existing ROCm support mentioned in the context. It hallucinates specific URLs and contact information not present in the reference context. The template is reasonable but the answer lacks faithfulness to the provided information."
+            },
+            "Model_C": {
+                "score": 1,
+                "reasoning": "This answer provides an extensive, well-written feature request but completely ignores that the reference context already mentions ROCm ecosystem support for AMD GPUs. It hallucinates detailed technical information about HIP, rocBLAS, and specific GitHub URLs not found in the context. Despite being well-crafted, it demonstrates poor faithfulness to the reference material."
+            },
+            "Model_D": {
+                "score": 5,
+                "reasoning": "This answer correctly identifies that AMD GPU support already exists through the ROCm ecosystem as mentioned in the reference context. It accurately states that submitting such a request is unnecessary and acknowledges the limitation that submission information is not provided in the context. This demonstrates perfect faithfulness to the reference material."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 1,
+                "reasoning": "Major hallucinations. Uses non-existent 'heat.DndArray' constructor and incorrect slicing approach. The reference context shows HeAT uses 'DNDarray' not 'DndArray', and the code doesn't use proper HeAT functions. Also contains unprofessional excessive commentary."
+            },
+            "Model_B": {
+                "score": 1,
+                "reasoning": "Complete hallucination. Uses plain NumPy instead of HeAT library, ignoring the DNDarray requirement entirely. The reshape operation doesn't split the array as requested and the code has no relation to the HeAT library context provided."
+            },
+            "Model_C": {
+                "score": 5,
+                "reasoning": "Perfect answer. Uses correct HeAT syntax with 'ht.zeros()' to create DNDarray, properly uses 'ht.split()' function with correct parameters (2 sections, axis=0), and demonstrates understanding of HeAT's DNDarray structure. Code is syntactically correct and faithful to HeAT library conventions."
+            },
+            "Model_D": {
+                "score": 2,
+                "reasoning": "While technically honest about limitations of the provided context, this response fails to be helpful. The context does contain relevant information about splitting operations, and a competent technical response should attempt to provide guidance based on available information rather than refusing to help entirely."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 2,
+                "reasoning": "The answer is verbose and repetitive, making it difficult to extract the core information. While it correctly states that HeAT does not natively support automatic differentiation, it provides excessive speculation about combining libraries and potential workarounds that are not grounded in the provided context. The response lacks focus and contains unnecessary tangential information."
+            },
+            "Model_B": {
+                "score": 3,
+                "reasoning": "Provides a clear and direct answer that HeAT does not support automatic differentiation based on the provided context. The response correctly identifies HeAT's focus on distributed linear algebra operations. However, it references sources not present in the given context (like specific file names and modules), which constitutes mild hallucination."
+            },
+            "Model_C": {
+                "score": 4,
+                "reasoning": "Offers a comprehensive and well-structured answer that correctly identifies HeAT's lack of automatic differentiation support. The explanation of HeAT's design goals and NumPy-like API is accurate based on the context. However, some details about HeAT's broader capabilities beyond what's shown in the context represent minor extrapolation beyond the provided information."
+            },
+            "Model_D": {
+                "score": 5,
+                "reasoning": "Provides a concise, accurate answer that is perfectly grounded in the provided context. Correctly identifies that the context shows HeAT's linalg module supports linear algebra operations but makes no mention of automatic differentiation. The response stays strictly within the bounds of the provided information without hallucinating additional details."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 1,
+                "reasoning": "Contains major hallucinations with fabricated HeAT API (HeatContext, SumOp, create_dataset, execute methods don't exist). The code is completely incorrect and not based on the reference context. Shows fundamental misunderstanding of HeAT's actual API."
+            },
+            "Model_B": {
+                "score": 2,
+                "reasoning": "Contains incorrect HeAT syntax (DNDarray constructor with split parameter is wrong, should use split in creation functions). The code has errors and the approach doesn't match HeAT's actual API from the context. However, it does mention the correct concept of data-parallel processing."
+            },
+            "Model_C": {
+                "score": 5,
+                "reasoning": "Excellent technical accuracy, completely grounded in the reference context. Correctly explains HeAT's distributed computing model, data-parallel strategy, 1-D domain decomposition, and the split parameter. Provides accurate comparison without hallucinating external knowledge. Well-structured and comprehensive."
+            },
+            "Model_D": {
+                "score": 4,
+                "reasoning": "Good technical accuracy and faithfulness to the context. Correctly explains HeAT's distributed computing capabilities, data-parallel processing, and the split parameter concept. However, lacks specific code examples and is less detailed than Model C in explaining the technical implementation."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 1,
+                "reasoning": "Major hallucination. The answer incorrectly describes HeAT as using 'JAX-style PyTrees' and mentions concepts like '@jit decorator' that are not from HeAT but from JAX. The reference context shows HeAT uses DNDarray objects and is designed to be NumPy-like, not JAX-like. The answer completely misrepresents the HeAT library."
+            },
+            "Model_B": {
+                "score": 2,
+                "reasoning": "Contains some accurate points about HeAT having DNDarray and device placement, but makes incorrect claims like 'Heat's arange() returns a DNDarray whereas NumPy's arange() returns a regular Python array' (NumPy returns ndarray, not regular Python array). Also incorrectly states HeAT is 'designed as a seamless drop-in replacement' when the context suggests it's similar but not identical."
+            },
+            "Model_C": {
+                "score": 5,
+                "reasoning": "Excellent comprehensive answer that accurately reflects HeAT's distributed nature and DNDarray structure based on the context. Correctly identifies key differences like the split parameter, comm attribute, and distributed computing focus. The answer is technically accurate, well-structured, and stays faithful to what can be inferred from the reference context about HeAT's design."
+            },
+            "Model_D": {
+                "score": 3,
+                "reasoning": "Provides a technically accurate but limited answer based strictly on the testing utility context. While correct about the assert_func_equal_for_tensor function and the differences in argument handling, it doesn't fully address the broader question about NumPy compatibility. The answer is faithful to the context but too narrow in scope."
+            }
+        }
+    },
+    {
+        "question_id": 1,
+        "evaluations": {
+            "Model_A": {
+                "score": 1,
+                "reasoning": "Model A completely misunderstands the context. It provides NumPy code instead of HeAT code, discusses broadcasting issues rather than split axes, and doesn't address the actual HeAT-specific distributed computing concepts. The answer is technically inaccurate for HeAT and shows major hallucination by using NumPy instead of the HeAT library."
+            },
+            "Model_B": {
+                "score": 2,
+                "reasoning": "Model B mentions HeAT and discusses split axes, which is more relevant than Model A. However, it incorrectly assumes the user is trying to use a 'stack' function when the question is about adding arrays. The code examples show some understanding of HeAT concepts but the diagnosis is wrong. The answer contains some technical inaccuracies about the specific error."
+            },
+            "Model_C": {
+                "score": 5,
+                "reasoning": "Model C provides an excellent, comprehensive explanation of HeAT's distributed array system and split axes. It correctly identifies that the error occurs during element-wise operations when arrays have incompatible split attributes. The explanation is technically accurate, provides multiple practical solutions with correct HeAT code, and stays faithful to HeAT's distributed computing concepts. The answer demonstrates deep understanding of the library's architecture."
+            },
+            "Model_D": {
+                "score": 3,
+                "reasoning": "Model D correctly identifies that the context is about concatenation operations and lists the relevant validation rules from the reference context. However, it doesn't provide a clear solution to the user's problem and admits that the specific 'split axes not matching' error isn't explicitly defined in the context. While technically accurate about concatenation rules, it doesn't fully address the user's question about adding arrays."
+            }
+        }
+    }
+]
